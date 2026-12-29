@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSV / 嵌套 JSONL 在线转安全 Excel（防丢 SKU 前导零、防科学计数法）| TableSnap</title>
+  <meta name="description" content="电商运营与财务必备！免费免登录在浏览器本地将 CSV、TSV、嵌套 JSONL 与 Markdown 表格转为标准多工作表 .xlsx，强制保护 004819 前导零与 18 位长单号不变成 1.23E+17。" />
+  <link rel="canonical" href="https://tablesnap.doushahelp.win/csv-to-excel-zh.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tablesnap.doushahelp.win/csv-to-excel-zh.html" />
+  <meta property="og:title" content="CSV / 嵌套 JSONL 在线转安全 Excel（防丢 SKU 前导零、防科学计数法）| TableSnap" />
+  <meta property="og:description" content="电商运营与财务必备！免费免登录在浏览器本地将 CSV、TSV、嵌套 JSONL 与 Markdown 表格转为标准多工作表 .xlsx，强制保护 004819 前导零与 18 位长单号不变成 1.23E+17。" />
+  <meta property="og:image" content="https://tablesnap.doushahelp.win/assets/screenshot_01_hero_1280x800.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TableSnap — CSV, JSONL &amp; Web Tables to Safe Excel (.xlsx)" />
+  <meta name="twitter:description" content="100% local Excel (.xlsx) converter with leading-zero protection &amp; relational JSONL sheets." />
+  <meta name="twitter:image" content="https://tablesnap.doushahelp.win/assets/screenshot_01_hero_1280x800.png" />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TableSnap",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, VS Code",
+    "url": "https://tablesnap.doushahelp.win/",
+    "description": "Convert CSV, TSV, JSON, nested JSONL, Markdown tables & web grids into clean multi-sheet Excel (.xlsx) workbooks with leading-zero SKU and long-ID protection. 100% local.",
+    "offers": {
+      "@type": "Offer",
+      "price": "12.90",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg:#052620; --card:#0b3b32; --border:#1b6355; --text:#0f172a; --accent:#10b981; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:#f0fdf9; color:var(--text); line-height:1.5; }
+    header { background:linear-gradient(135deg,#052620 0%,#065f46 100%); color:#f1f5f9; padding:28px 20px 36px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; text-decoration:none; color:#fff; }
+    .brand img { width:38px; height:38px; border-radius:9px; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; }
+    .nav-links a { color:#a7f3d0; text-decoration:none; font-weight:600; }
+    h1 { font-size:clamp(26px,4vw,40px); line-height:1.15; margin:0 0 10px; }
+    .lead { font-size:15.5px; color:#d1fae5; max-width:780px; margin:0 0 18px; }
+    .dist-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+    .pill { display:inline-flex; align-items:center; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:700; text-decoration:none; }
+    .pill-live { background:#34d399; color:#022c22; }
+    .pill-ghost { background:rgba(255,255,255,0.12); color:#ecfdf5; border:1px solid rgba(255,255,255,0.22); }
+    .playground { background:#fff; color:#0f172a; border-radius:18px; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,0.35); }
+    .pg-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .pg-title { font-weight:800; font-size:16px; }
+    .quota-pill { background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; }
+    .quota-pill.pro { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+    .pg-grid { display:grid; grid-template-columns:1fr 1.05fr; gap:16px; }
+    @media (max-width:860px) { .pg-grid { grid-template-columns:1fr; } }
+    .toolbar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+    .tab-btn { background:#f1f5f9; border:1px solid #cbd5e1; color:#0f172a; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab-btn.active { background:#065f46; color:#fff; border-color:#065f46; }
+    textarea { width:100%; height:240px; border:1px solid #cbd5e1; border-radius:10px; padding:11px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; line-height:1.45; resize:vertical; background:#f8fafc; color:#0f172a; }
+    .tbl-wrap { overflow:auto; max-height:240px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; }
+    table.preview-tbl { border-collapse:collapse; width:100%; font-size:12px; }
+    table.preview-tbl th, table.preview-tbl td { border:1px solid #e2e8f0; padding:6px 8px; text-align:left; white-space:nowrap; }
+    table.preview-tbl th { background:#065f46; color:#fff; position:sticky; top:0; }
+    table.preview-tbl td.cell-safe { background:#fef9c3; font-family:Consolas,monospace; font-weight:700; color:#854d0e; }
+    .opts { display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:12.5px; font-weight:600; color:#334155; }
+    .pg-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none; font-size:14px; border:none; cursor:pointer; }
+    .btn-primary { background:#059669; color:#fff; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; }
+    details.unlock { margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:10px; font-size:13px; }
+    details.unlock summary { cursor:pointer; font-weight:700; color:#065f46; }
+    .unlock-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
+    .unlock-row input { flex:1; min-width:220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; }
+    .toast { position:fixed; bottom:20px; right:20px; background:#022c22; color:#fff; padding:12px 16px; border-radius:10px; font-size:13px; font-weight:600; box-shadow:0 12px 30px rgba(0,0,0,0.28); z-index:99; max-width:360px; }
+    .toast.err { background:#991b1b; }
+    section { padding:48px 20px; }
+    h2 { font-size:26px; margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid #d1fae5; border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; color:#065f46; font-size:16.5px; }
+    .card p { margin:0; font-size:14px; color:#475569; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+    .price-box { background:#fff; border:2px solid #d1fae5; border-radius:16px; padding:24px; }
+    .price-box.pro { border-color:#059669; box-shadow:0 12px 30px rgba(5,150,105,0.12); }
+    .price { font-size:34px; font-weight:800; margin:8px 0; }
+    .price small { font-size:14px; font-weight:600; color:#64748b; }
+    ul { padding-left:18px; color:#475569; font-size:14px; }
+    footer { background:#052620; color:#a7f3d0; padding:28px 20px; font-size:13px; }
+    footer a { color:#d1fae5; margin-right:16px; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么转成 .xlsx 就能彻底避免 1.23E+17？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Excel 对普通 CSV 会按 15 位浮点精度截断。TableSnap 直接写入原生 OOXML 字符串单元格和 @ 文本格式，打开即保留完整 18 位单号和前导零。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "嵌套 JSON / JSONL 日志怎么导出？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "切换到 Nested JSONL 标签粘贴即可，引擎会自动将内嵌对象数组拆分为关联子工作表，并附带 _parentRow 外键列。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持 VS Code 编辑器右键导出吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持。在 VS Code 插件市场搜索 TableSnap (agentpulsestudio.tablesnap-xlsx) 即可本地一键导出。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="./"><img src="assets/icon128.png" alt="TableSnap icon" />TableSnap</a>
+        <nav class="nav-links">
+          <a href="#playground">Live Converter</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="https://slidesnap.doushahelp.win/">SlideSnap (.pptx)</a>
+          <a href="https://chat2office.doushahelp.win/">Chat2Office (.docx)</a>
+        </nav>
+      </div>
+      <h1>CSV / JSONL 在线转安全 Excel（防丢前导零 · 防科学计数法）</h1>
+      <p class="lead">双击打开 CSV 总是把 SKU 004819 吞掉前导零、把 18 位物流单号变成 1.23E+17？用 TableSnap 本地一键转成标准多工作表 .xlsx，敏感订单数据 100% 不离开你的电脑。</p>
+      <div class="dist-bar">
+        <a class="pill pill-live" href="https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx" target="_blank" rel="noopener">LIVE on VS Code Marketplace</a>
+        <a class="pill pill-ghost" href="https://github.com/lang-d/tablesnap/releases" target="_blank" rel="noopener">Download .vsix (Cursor / Windsurf)</a>
+        <span class="pill pill-ghost">Edge &amp; Firefox Extensions: In Review</span>
+      </div>
+
+      <div id="playground" class="playground">
+        <div class="pg-head">
+          <div class="pg-title">Instant Safe Excel Converter <span style="font-size:12px;color:#64748b;font-weight:600;">100% Local · Zero Data Uploaded</span></div>
+          <span id="quotaBadge" class="quota-pill">Free today: 3/3 .xlsx exports left</span>
+        </div>
+
+        <div class="pg-grid">
+          <div>
+            <div class="toolbar">
+              <button type="button" class="tab-btn active" data-sample="csv">CSV Sample</button>
+              <button type="button" class="tab-btn" data-sample="jsonl">Nested JSONL (Multi-Sheet)</button>
+              <button type="button" class="tab-btn" data-sample="md">Markdown Table</button>
+              <label class="tab-btn" style="margin-left:auto;">Open File <input type="file" id="uploadDataInput" accept=".csv,.tsv,.json,.jsonl,.ndjson,.md,.txt" hidden /></label>
+            </div>
+            <textarea id="dataInput" aria-label="Paste CSV, TSV, JSONL, or Markdown table" spellcheck="false"></textarea>
+          </div>
+
+          <div>
+            <div class="toolbar" style="justify-content:space-between;">
+              <div id="sheetTabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+            <div id="previewTableWrap" class="tbl-wrap"></div>
+            <div id="previewMeta" style="font-size:11.5px;color:#475569;margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div class="opts">
+          <label><input type="checkbox" id="optLeadingZero" checked /> Protect Leading Zeros &amp; 12+ Digit IDs</label>
+          <label><input type="checkbox" id="optNumbers" checked /> Smart Currency / % / Numbers</label>
+          <label><input type="checkbox" id="optFreeze" checked /> Freeze Header Row</label>
+        </div>
+
+        <div class="pg-actions">
+          <button type="button" id="downloadXlsxBtn" class="btn btn-primary">Download Safe .xlsx</button>
+          <button type="button" id="downloadCsvBtn" class="btn btn-outline">CSV</button>
+          <button type="button" id="copyTsvBtn" class="btn btn-outline">Copy for Sheets</button>
+          <button type="button" id="downloadJsonBtn" class="btn btn-outline">JSON</button>
+          <button type="button" id="downloadMdBtn" class="btn btn-outline">MD</button>
+          <a id="buyBtnPlayground" class="btn btn-amber" href="https://www.creem.io/product/prod_79DNaxPBOszkiGXMWEFqNv" target="_blank" rel="noopener noreferrer">Unlock Pro — $12.90</a>
+        </div>
+
+        <details id="unlockDetails" class="unlock">
+          <summary>Already have a Pro License Key? Activate here (works across Web, VS Code &amp; Browser Extensions)</summary>
+          <div class="unlock-row">
+            <input type="text" id="licenseInput" placeholder="Paste your Creem.io license key…" autocomplete="off" />
+            <button type="button" id="activateBtn" class="tab-btn" style="background:#052620;color:#fff;padding:8px 14px;">Activate Key</button>
+            <span id="licenseStatus" style="font-size:12px;color:#475569;"></span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for E-Commerce Ops, Finance &amp; Data Analysts</h2>
+      <div class="grid">
+        <div class="card"><h3>Leading-Zero &amp; ID Protection</h3><p>Keeps SKUs like <code>004819</code>, ZIP codes, and 18-digit tracking numbers as exact text strings while properly typing currency &amp; percentages.</p></div>
+        <div class="card"><h3>Relational Multi-Sheet JSONL</h3><p>Nested JSON object arrays automatically split into linked Excel sheets with <code>_parentRow</code> foreign keys.</p></div>
+        <div class="card"><h3>One Key, Every Surface</h3><p>Same Pro license unlocks unlimited exports on this web app, our live VS Code extension, and Edge &amp; Firefox browser extensions.</p></div>
+        <div class="card"><h3>100% Privacy-First Local</h3><p>Sensitive SKUs, customer orders, and spreadsheets never touch a remote server.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="background:#d1fae5;">
+    <div class="wrap">
+      <h2>Simple Pricing — No Subscription Fatigue</h2>
+      <div class="pricing">
+        <div class="price-box">
+          <h3>Free Forever</h3>
+          <div class="price">$0 <small>no login required</small></div>
+          <ul>
+            <li>Unlimited CSV (UTF-8 BOM), Copy for Sheets, JSON &amp; Markdown</li>
+            <li>3 native Excel (.xlsx) exports/day (up to 100 rows/sheet)</li>
+            <li>Full leading-zero protection &amp; relational JSONL multi-sheet</li>
+          </ul>
+        </div>
+        <div class="price-box pro">
+          <h3>TableSnap Pro Lifetime</h3>
+          <div class="price">$12.90 <small>one-time USD</small></div>
+          <ul>
+            <li>Unlimited Excel (.xlsx) exports &amp; unlimited rows</li>
+            <li>One key across Web App, VS Code &amp; Browser Extensions</li>
+            <li>Instant delivery via Creem.io + 14-day refund guarantee</li>
+          </ul>
+          <a id="buyBtnPricing" class="btn btn-amber" href="https://www.creem.io/product/prod_79DNaxPBOszkiGXMWEFqNv" target="_blank" rel="noopener noreferrer" style="margin-top:8px;">Buy TableSnap Pro — $12.90</a>
+        </div>
+        <div class="price-box" style="border-color:#052620;background:linear-gradient(135deg,#052620,#065f46);color:#fff;">
+          <h3 style="color:#fcd34d;">All-Access Pro Suite · Save 34%</h3>
+          <div class="price" style="color:#fff;">$24.90 <small style="color:#a7f3d0;">one-time (was $37.70)</small></div>
+          <ul style="color:#ecfdf5;">
+            <li><strong>TableSnap</strong> (.xlsx) + <strong>SlideSnap</strong> (.pptx) + <strong>Chat2Office</strong> (.docx)</li>
+            <li>One lifetime key unlocks all 3 Web Apps, VS Code &amp; Browser Extensions</li>
+            <li>Unlimited local exports forever — zero subscriptions</li>
+          </ul>
+          <a id="buyBundleBtn" class="btn btn-amber" href="https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk" target="_blank" rel="noopener noreferrer" style="margin-top:8px;">Get All 3 Pro Tools — $24.90</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="faq" style="padding:36px 20px;"><div class="wrap"><h2 style="font-size:22px;margin:0 0 16px;">常见问题（FAQ）</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;"><div class="card" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;"><h3 style="margin:0 0 6px;font-size:15.5px;color:#0f172a;">为什么转成 .xlsx 就能彻底避免 1.23E+17？</h3><p style="margin:0;font-size:13.5px;color:#475569;">Excel 对普通 CSV 会按 15 位浮点精度截断。TableSnap 直接写入原生 OOXML 字符串单元格和 @ 文本格式，打开即保留完整 18 位单号和前导零。</p></div><div class="card" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;"><h3 style="margin:0 0 6px;font-size:15.5px;color:#0f172a;">嵌套 JSON / JSONL 日志怎么导出？</h3><p style="margin:0;font-size:13.5px;color:#475569;">切换到 Nested JSONL 标签粘贴即可，引擎会自动将内嵌对象数组拆分为关联子工作表，并附带 _parentRow 外键列。</p></div><div class="card" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;"><h3 style="margin:0 0 6px;font-size:15.5px;color:#0f172a;">支持 VS Code 编辑器右键导出吗？</h3><p style="margin:0;font-size:13.5px;color:#475569;">支持。在 VS Code 插件市场搜索 TableSnap (agentpulsestudio.tablesnap-xlsx) 即可本地一键导出。</p></div></div></div></section>
+<section id="related-tools" style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:36px 20px;"><div class="wrap"><h2 style="font-size:20px;margin:0 0 12px;">Related Free Local Converters &amp; Guides</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 20px;list-style:none;padding:0;margin:0;font-size:13.5px;"><li><a href="./" style="color:#2563eb;font-weight:700;text-decoration:none;">TableSnap Home (Live Tool)</a></li><li><a href="csv-to-excel-keep-leading-zeros.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Free CSV to Excel (.xlsx) — Keep Leading Zeros Intact</a></li><li><a href="fix-scientific-notation-excel.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Stop Excel Scientific Notation (1.23E+17) Permanently</a></li><li><a href="jsonl-to-excel.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Nested JSON & JSONL to Multi-Sheet Excel (.xlsx)</a></li><li><a href="markdown-table-to-xlsx.html" style="color:#2563eb;font-weight:600;text-decoration:none;">Free Markdown Table to Excel (.xlsx) Converter</a></li><li><a href="csv-to-excel-zh.html" style="color:#2563eb;font-weight:600;text-decoration:none;">CSV / JSONL 在线转安全 Excel（防丢前导零 · 防科学计数法）</a></li></ul></div></section>
+  <footer>
+    <div class="wrap">
+      <p>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="https://github.com/lang-d/tablesnap/issues" target="_blank" rel="noopener">Support / Issues</a>
+      </p>
+      <p>&copy; 2026 TableSnap · AgentPulse Studio · Local-first productivity tools.</p>
+    </div>
+  </footer>
+
+  <div id="appToast" class="toast" hidden></div>
+  <script type="module" src="app/web_app.js"></script>
+</body>
+</html>

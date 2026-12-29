@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tablesnap.doushahelp.win/</loc><priority>1.0</priority></url>
-  <url><loc>https://tablesnap.doushahelp.win/privacy.html</loc><priority>0.3</priority></url>
-  <url><loc>https://tablesnap.doushahelp.win/terms.html</loc><priority>0.3</priority></url>
-  <url><loc>https://tablesnap.doushahelp.win/refund.html</loc><priority>0.3</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/csv-to-excel-zh.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/markdown-table-to-xlsx.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/jsonl-to-excel.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/fix-scientific-notation-excel.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/csv-to-excel-keep-leading-zeros.html</loc><lastmod>2026-12-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/privacy.html</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/terms.html</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
+  <url><loc>https://tablesnap.doushahelp.win/refund.html</loc><lastmod>2026-12-30</lastmod><priority>0.3</priority></url>
 </urlset>
