@@ -272,3 +272,21 @@ function init() {
 }
 
 init();
+
+if (document.documentElement.lang === "zh-CN") {
+  const m = {
+    downloadXlsxBtn: "下载防丢前导零 .xlsx",
+    downloadCsvBtn: "导出 CSV",
+    copyTsvBtn: "复制粘贴到飞书/表格",
+    downloadJsonBtn: "JSON",
+    downloadMdBtn: "Markdown",
+    buyBtnPlayground: "解锁 Pro ($12.90)",
+    buyBtnPricing: "购买 TableSnap Pro — $12.90",
+    buyBundleBtn: "四件套全家桶 — $24.90",
+    activateBtn: "激活密钥",
+  };
+  for (const [id, txt] of Object.entries(m)) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+  const li = document.getElementById("licenseInput"); if (li) li.placeholder = "粘贴 Creem.io 永久激活码…";
+  const sm = document.querySelector("#unlockDetails summary"); if (sm) sm.textContent = "已有 Pro 激活码？点击此处直接激活（网页版 / VS Code / 浏览器扩展通用）";
+  const qb = document.getElementById("quotaBadge"); if (qb && !qb.classList.contains("pro")) qb.textContent = qb.textContent.replace("Free today:", "今日免费额度:").replace(".xlsx exports (max", "次 Excel 导出（每表≤").replace("rows/sheet)", "行）");
+}
