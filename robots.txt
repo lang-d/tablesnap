@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tablesnap.doushahelp.win/sitemap.xml

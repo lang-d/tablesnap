@@ -1,0 +1,15 @@
+# TableSnap — Safe CSV, JSONL & Web Tables to Excel (`.xlsx`)
+
+![TableSnap Hero](assets/screenshot_01_hero_1280x800.png)
+
+**[Try the Live Browser App (100% Local, Zero Upload) &rarr;](https://tablesnap.doushahelp.win/)**  
+**[Install on VS Code Marketplace &rarr;](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx)**  
+**[Download `.vsix` Releases (Cursor / Windsurf / VSCodium) &rarr;](https://github.com/lang-d/tablesnap/releases)**
+
+## Highlights
+- **Protects Leading Zeros & 18-Digit IDs**: `004819` stays `004819`, and `123456789012345678` never collapses to `1.23E+17`.
+- **Relational Multi-Sheet JSONL**: Splits nested object arrays into linked sheets with `_parentRow` foreign keys.
+- **RFC-4180 CSV / TSV / Markdown**: Handles quoted commas/newlines cleanly and freezes header rows.
+- **100% Local**: Zero servers, zero uploaded spreadsheets.
+
+[Get TableSnap Pro Lifetime ($12.90) &rarr;](https://www.creem.io/product/prod_79DNaxPBOszkiGXMWEFqNv)
