@@ -1,4 +1,6 @@
 # TableSnap — Safe CSV, JSONL & Web Tables to Excel (`.xlsx`)
+[All 5 Pro Tools Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk) · [Creem Storefront](https://www.creem.io/stores/chat2office) · [Offline Suite](https://lang-d.github.io/agentpulse-suite/) · [MCP Server](https://github.com/lang-d/agentpulse-office-mcp)
+
 
 ![TableSnap Hero](assets/screenshot_01_hero_1280x800.png)
 
