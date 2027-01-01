@@ -1,5 +1,7 @@
 # TableSnap — Safe CSV, JSONL & Web Tables to Excel (`.xlsx`)
-[All 5 Pro Tools Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk) · [Creem Storefront](https://www.creem.io/stores/chat2office) · [Offline Suite](https://lang-d.github.io/agentpulse-suite/) · [MCP Server](https://github.com/lang-d/agentpulse-office-mcp)
+[All 6 Pro Tools — $19.92 w/ NEWYEAR27 (reg. $24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk) · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office) · [Offline Suite](https://lang-d.github.io/agentpulse-suite/) · [MCP Server](https://github.com/lang-d/agentpulse-office-mcp)
+
+> **New Year 2027 Launch Offer (ends Jan 6, max 25 redemptions):** use code **`NEWYEAR27`** for **20% off -> `$19.92` flat** (tax included, regular `$24.90` one-time). **[All-Access Pro Bundle (All 6 Tools + MCP)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
 
 
 ![TableSnap Hero](assets/screenshot_01_hero_1280x800.png)
@@ -21,6 +23,6 @@
 - **Microsoft Edge Add-ons (Live)**: https://microsoftedge.microsoft.com/addons/detail/mgcbgaiglliaoaccajflippglcknllco
 - **VS Code Marketplace**: https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.tablesnap-xlsx
 - **Live Web App (Free Daily Tier)**: https://tablesnap.doushahelp.win/
-- **5-in-1 Offline Portable HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/
-- **Zero-Dependency MCP Server (`io.github.lang-d/agentpulse-office-mcp`)**: https://github.com/lang-d/agentpulse-office-mcp
-- **All-Access Pro Lifetime Bundle (`$24.90` one-time — unlocks all 5 tools (including SpecSnap & SchemaSnap))**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
+- **6-in-1 Offline Portable HTML Suite + CLI**: https://lang-d.github.io/agentpulse-suite/ · [itch.io](https://lang-d.itch.io/agentpulse-portable-suite)
+- **Zero-Dependency MCP Server (`io.github.lang-d/agentpulse-office-mcp`)**: https://github.com/lang-d/agentpulse-office-mcp · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp)
+- **All-Access Pro Lifetime Bundle (`$24.90` one-time · `$19.92` w/ `NEWYEAR27` — unlocks all 6 tools + MCP)**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
