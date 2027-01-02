@@ -192,7 +192,7 @@ function init() {
     const q = canExportXlsx(state);
     if (!q.allowed) {
       $("unlockDetails").open = true;
-      toast(`Daily free limit (${FREE_DAILY_XLSX_LIMIT} .xlsx exports) reached. Unlock Pro ($12.90) for unlimited exports!`, true);
+      toast(`Daily free limit (${FREE_DAILY_XLSX_LIMIT} .xlsx exports) reached. Unlock Pro ($6.90, $5.52 w/ NEWYEAR27) for unlimited exports!`, true);
       return;
     }
     if (!sheets.length) { toast("Paste or upload valid table data first.", true); return; }
@@ -280,9 +280,9 @@ if (document.documentElement.lang === "zh-CN") {
     copyTsvBtn: "复制粘贴到飞书/表格",
     downloadJsonBtn: "JSON",
     downloadMdBtn: "Markdown",
-    buyBtnPlayground: "解锁 Pro ($12.90)",
-    buyBtnPricing: "购买 TableSnap Pro — $12.90",
-    buyBundleBtn: "四件套全家桶 — $24.90",
+    buyBtnPlayground: "解锁 Pro ($6.90)",
+    buyBtnPricing: "购买 TableSnap Pro — $6.90",
+    buyBundleBtn: "六合一套装 — $14.90",
     activateBtn: "激活密钥",
   };
   for (const [id, txt] of Object.entries(m)) { const el = document.getElementById(id); if (el) el.textContent = txt; }
